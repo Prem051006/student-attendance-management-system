@@ -78,7 +78,8 @@ Student Attendance Management System/
 │
 └── static/
     └── style.css
-    
+```
+
 ---
 
 ## 📸 Screenshots
