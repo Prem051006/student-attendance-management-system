@@ -79,3 +79,18 @@ Student Attendance Management System/
 └── static/
     └── style.css
     
+---
+
+## 📸 Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard-student-attendance.png)
+
+### Student Management
+
+![Student Management](screenshots/student-management.png)
+
+### Attendance Percentage
+
+![Attendance Percentage](screenshots/attendance-percentage.png)
