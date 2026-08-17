@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attendance Percentage
+{% endblock %}
+
+{% block content %}
+
+<h1>Attendance Percentage</h1>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Present</th>
+    <th>Total Classes</th>
+    <th>Percentage</th>
+</tr>
+
+{% for record in records %}
+
+<tr>
+
+<td>{{ record[0] }}</td>
+
+<td>{{ record[1] }}</td>
+
+<td>{{ record[2] if record[2] else 0 }}</td>
+
+<td>{{ record[3] }}</td>
+
+<td>
+
+{% if record[3] == 0 %}
+
+0%
+
+{% else %}
+
+{{ "%.2f"|format((record[2]/record[3])*100) }}%
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

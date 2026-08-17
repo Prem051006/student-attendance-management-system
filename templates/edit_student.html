@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Student
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Student</h1>
+
+<div class="container">
+
+<form method="POST">
+
+<label>Name</label>
+
+<input
+type="text"
+name="name"
+value="{{ student[1] }}"
+required>
+
+<label>Roll Number</label>
+
+<input
+type="text"
+name="roll_no"
+value="{{ student[2] }}"
+required>
+
+<input
+type="submit"
+value="Update Student">
+
+</form>
+
+</div>
+
+{% endblock %}

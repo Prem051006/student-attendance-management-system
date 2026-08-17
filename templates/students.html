@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block content %}
+
+<h1>Students List</h1>
+
+<div class="table-container">
+<div class="search-box">
+
+    <form method="GET" action="/students">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="🔍 Search by Name or Roll Number"
+            value="{{ search }}">
+
+        <button type="submit">
+            Search
+        </button>
+
+        <a class="home-btn" href="/students">
+            Show All
+        </a>
+
+    </form>
+
+</div>
+
+<br>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Roll No</th>
+    <th>Attendance</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student[0] }}</td>
+
+<td>{{ student[1] }}</td>
+
+<td>{{ student[2] }}</td>
+<td>
+    <a class="home-btn"
+       href="{{ url_for('student_attendance', id=student[0]) }}">
+        View
+    </a>
+</td>
+
+<td>
+<a class="edit-btn"
+href="/edit_student/{{ student[0] }}">
+Edit
+</a>
+</td>
+
+<td>
+<a class="delete-btn"
+href="/delete_student/{{ student[0] }}"
+onclick="return confirm('Delete this student?')">
+Delete
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

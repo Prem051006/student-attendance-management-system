@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+
+# SQLite database
+attendance.db
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+# Temporary files
+tempCodeRunnerFile.py
+
+# OS files
+.DS_Store
+Thumbs.db
+# Local demo data scripts
+import_50_students.py
+fix_roll_numbers.py
+generate_attendance.py

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>Attendance Dashboard</h1>
+
+<p class="dashboard-date">
+    Attendance for: <strong>{{ today }}</strong>
+</p>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h2>Total Students</h2>
+        <h1>{{ total_students }}</h1>
+    </div>
+
+    <div class="card present-card">
+        <h2>Present Today</h2>
+        <h1>{{ present_today }}</h1>
+    </div>
+
+    <div class="card absent-card">
+        <h2>Absent Today</h2>
+        <h1>{{ absent_today }}</h1>
+    </div>
+
+    <div class="card">
+        <h2>Not Marked</h2>
+        <h1>{{ not_marked }}</h1>
+    </div>
+
+    <div class="card">
+        <h2>Attendance %</h2>
+        <h1>{{ "%.2f"|format(attendance_percentage) }}%</h1>
+    </div>
+
+</div>
+
+{% endblock %}

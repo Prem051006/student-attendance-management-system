@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mark Attendance
+{% endblock %}
+
+{% block content %}
+
+<h1>Mark Attendance</h1>
+
+<form method="POST" action="{{ url_for('save_bulk_attendance') }}">
+
+    <div class="attendance-date">
+
+        <label for="attendance_date">
+            <strong>Select Date:</strong>
+        </label>
+
+        <input
+            type="date"
+            id="attendance_date"
+            name="attendance_date"
+            value="{{ selected_date }}"
+            required
+        >
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Present</th>
+                <th>Absent</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>{{ student[0] }}</td>
+
+                <td>{{ student[1] }}</td>
+
+                <td>{{ student[2] }}</td>
+
+                <td>
+                    <label>
+                        <input
+                            type="radio"
+                            name="status_{{ student[0] }}"
+                            value="Present"
+                            required
+                        >
+                        Present
+                    </label>
+                </td>
+
+                <td>
+                    <label>
+                        <input
+                            type="radio"
+                            name="status_{{ student[0] }}"
+                            value="Absent"
+                        >
+                        Absent
+                    </label>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <br>
+
+    <button type="submit" class="save-btn">
+        Save Attendance
+    </button>
+
+</form>
+
+{% endblock %}

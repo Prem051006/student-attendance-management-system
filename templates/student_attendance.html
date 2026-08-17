@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Attendance
+{% endblock %}
+
+{% block content %}
+
+<h1>Student Attendance</h1>
+
+<div class="student-info">
+
+    <h2>{{ student[1] }}</h2>
+
+    <p>
+        <strong>Roll No:</strong> {{ student[2] }}
+    </p>
+
+</div>
+
+
+<div class="dashboard">
+
+    <div class="card">
+        <h2>Total Classes</h2>
+        <h1>{{ total_classes }}</h1>
+    </div>
+
+    <div class="card present-card">
+        <h2>Present</h2>
+        <h1>{{ present_classes }}</h1>
+    </div>
+
+    <div class="card absent-card">
+        <h2>Absent</h2>
+        <h1>{{ absent_classes }}</h1>
+    </div>
+
+    <div class="card">
+        <h2>Attendance %</h2>
+        <h1>
+            {{ "%.2f"|format(attendance_percentage) }}%
+        </h1>
+    </div>
+
+</div>
+
+
+<h2>Attendance History</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in attendance_records %}
+
+        <tr>
+
+            <td>{{ record[0] }}</td>
+
+            <td>
+
+                {% if record[1] == 'Present' %}
+
+                    <span class="present-btn">
+                        Present
+                    </span>
+
+                {% else %}
+
+                    <span class="absent-btn">
+                        Absent
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="2">
+                No attendance records found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<br>
+
+<a class="home-btn" href="{{ url_for('students') }}">
+    ← Back to Students
+</a>
+
+{% endblock %}

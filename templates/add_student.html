@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Student
+{% endblock %}
+
+{% block content %}
+
+<h1>Add Student</h1>
+
+<div class="container">
+
+    <form method="POST">
+
+        <label for="name">
+            Student Name
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter student name"
+            required
+        >
+
+        <label for="roll_no">
+            Roll Number
+        </label>
+
+        <input
+            type="text"
+            id="roll_no"
+            name="roll_no"
+            placeholder="Enter roll number"
+            required
+        >
+
+        <input
+            type="submit"
+            value="Add Student"
+        >
+
+    </form>
+
+</div>
+
+{% endblock %}
