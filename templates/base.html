@@ -1,52 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{% block title %}{% endblock %}</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Classroom{% endblock %} | Attendly</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
 <body>
-
-<header>
-
-    <h1>Student Attendance Management System</h1>
-
-</header>
-
-<nav>
-
-    <a href="/">🏠 Home</a>
-
-    <a href="/dashboard">📊 Dashboard</a>
-
-    <a href="/add_student">➕ Add Student</a>
-
-    <a href="/students">👨‍🎓 Students</a>
-
-    <a href="/mark_attendance">✔ Attendance</a>
-
-    <a href="/attendance_report">📄 Report</a>
-    <a href="/attendance_percentage">📈 Attendance %</a>
-
-</nav>
-
-<div class="content">
-
-{% block content %}
-
-{% endblock %}
-
-</div>
-
-</body>
-
-</html>
+{% if current_user.is_authenticated %}
+<aside class="sidebar"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">A</span> Attendly</a><div class="side-label">WORKSPACE</div><nav><a href="{{ url_for('dashboard') }}">Overview</a><a href="{{ url_for('students') }}">Students</a><a href="{{ url_for('mark_attendance') }}">Take attendance</a><a href="{{ url_for('attendance_report') }}">Reports</a><a href="{{ url_for('attendance_percentage') }}">Attendance health</a>{% if current_user.role=='admin' %}<div class="side-label">ADMIN</div><a href="{{ url_for('users') }}">Team accounts</a><a href="{{ url_for('audit_log') }}">Activity log</a>{% endif %}</nav><div class="side-bottom"><span class="avatar">{{ current_user.username[0]|upper }}</span><div><strong>{{ current_user.username }}</strong><small>{{ current_user.role|title }}</small></div><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout">Sign out</button></form></div></aside>
+<main class="main"><header class="topbar"><span>Attendance workspace</span><div><a href="{{ url_for('change_password') }}">Change password</a><span class="user-pill">{{ current_user.username }}</span></div></header>
+{% else %}<main class="auth-main">{% endif %}
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main></body></html>
