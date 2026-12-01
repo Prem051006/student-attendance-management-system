@@ -238,6 +238,25 @@ def export_csv():
     return Response(out.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition":"attachment; filename=attendance-report.csv"})
 
+@app.route("/attendance/<int:record_id>/edit", methods=["GET", "POST"])
+@role_required("admin", "teacher")
+def edit_attendance(record_id):
+    with db_session() as db:
+        record=db.execute("""SELECT a.id,a.date,a.status,s.name,s.roll_no FROM attendance a
+            JOIN students s ON s.id=a.student_id WHERE a.id=?""", (record_id,)).fetchone()
+    if not record: abort(404)
+    if request.method == "POST":
+        status=request.form.get("status","")
+        if status not in STATUSES:
+            flash("Choose a valid attendance status.", "error")
+        else:
+            with db_session() as db:
+                db.execute("UPDATE attendance SET status=? WHERE id=?", (status,record_id))
+                audit("attendance_updated", f"{record['roll_no']} {record['date']}", db=db)
+            flash("Attendance record updated.", "success")
+            return redirect(url_for("attendance_report", start=record["date"], end=record["date"]))
+    return render_template("edit_attendance.html", record=record, statuses=STATUSES)
+
 @app.route("/attendance/percentage")
 @login_required
 def attendance_percentage():
