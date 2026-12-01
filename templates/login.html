@@ -1,33 +1,4 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Login</h1>
-
-    <form>
-
-        <input type="text" placeholder="Username">
-
-        <br><br>
-
-        <input type="password" placeholder="Password">
-
-        <br><br>
-
-        <button type="submit">Login</button>
-
-    </form>
-
-</div>
-
-</body>
-</html> 
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block content %}
+<div class="login-card"><div class="brand center"><span class="brand-icon">A</span> Attendly</div><p class="eyebrow">ATTENDANCE MANAGEMENT</p><h1>Welcome back</h1><p class="muted">Sign in to manage your classroom.</p>
+{% if demo_mode %}<div class="demo-note"><strong>Public demo</strong><br>Username: demo &nbsp; Password: attendance-demo<br><small>Sample records are fictional and may reset.</small></div>{% endif %}
+<form method="post" class="stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><label class="check"><input type="checkbox" name="remember"> Keep me signed in</label><button class="button primary full">Sign in</button></form></div>{% endblock %}
