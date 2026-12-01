@@ -1,44 +1,6 @@
-{% extends "base.html" %}
-
-{% block title %}
-Dashboard
-{% endblock %}
-
-{% block content %}
-
-<h1>Attendance Dashboard</h1>
-
-<p class="dashboard-date">
-    Attendance for: <strong>{{ today }}</strong>
-</p>
-
-<div class="dashboard">
-
-    <div class="card">
-        <h2>Total Students</h2>
-        <h1>{{ total_students }}</h1>
-    </div>
-
-    <div class="card present-card">
-        <h2>Present Today</h2>
-        <h1>{{ present_today }}</h1>
-    </div>
-
-    <div class="card absent-card">
-        <h2>Absent Today</h2>
-        <h1>{{ absent_today }}</h1>
-    </div>
-
-    <div class="card">
-        <h2>Not Marked</h2>
-        <h1>{{ not_marked }}</h1>
-    </div>
-
-    <div class="card">
-        <h2>Attendance %</h2>
-        <h1>{{ "%.2f"|format(attendance_percentage) }}%</h1>
-    </div>
-
-</div>
-
-{% endblock %}
+{% extends "base.html" %}{% block title %}Overview{% endblock %}{% block content %}
+<div class="page-head"><div><p class="eyebrow">OVERVIEW</p><h1>Good day, {{ current_user.username }}</h1><p class="muted">Here is your classroom attendance at a glance.</p></div><a class="button primary" href="{{ url_for('mark_attendance') }}"� Take attendance</a></div>
+{% if demo_mode %}<div class="demo-banner"><strong>Demo workspace</strong> These are fictional sample records. Changes can reset when the service restarts.</div>{% endif %}
+<section class="metrics"><article class="metric"><span>Total students</span><strong>{{ total }}</strong><small>in your roster</small></article><article class="metric"><span>Marked today</span><strong>{{ marked }}</strong><small>of {{ total }} students</small></article><article class="metric"><span>Present today</span><strong>{{ counts.get('Present',0) }}</strong><small>{{ pct }}% of marked</small></article><article class="metric"><span>Absent today</span><strong>{{ counts.get('Absent',0) }}</strong><small>{{ counts.get('Late',0) }} late � {{ counts.get('Excused',0) }} excused</small></article></section>
+<div class="grid two"><section class="panel"><div class="panel-head"><div><h2>Attendance trend</h2><p class="muted">Daily marked attendance � past 14 days</p></div><a href="{{ url_for('attendance_report') }}">View report!�</a></div><div class="chart">{% for row in trend %}<div class="bar-col"><span>{{ row['present'] }}/{{ row['total'] }}</span><div class="bar" style="height:{{ (row['present']*100/row['total'])|round|int if row['total'] else 0 }}%"></div><small>{{ row['date'][5:] }}</small></div>{% else %}<p class="empty">No attendance records yet.</p>{% endfor %}</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Needs attention</h2><p class="muted">Students below 75% with at least 3 records</p></div><a href="{{ url_for('attendance_percentage') }}">See all!�</a></div>{% for s in low %}<a class="list-row" href="{{ url_for('student_attendance',student_id=s['id']) }}"><span><strong>{{ s['name'] }}</strong><small>{{ s['roll_no'] }}</small></span><b class="badge danger">{{ s['pct'] }}%</b></a>{% else %}<p class="empty">No low-attendance alerts right now.</p>{% endfor %}</section></div>{% endblock %}
